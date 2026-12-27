@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the Lean formalization or the finite certificates."
+type: software
+title: "Arbitrarily long runs of log-concavity failures in Galvin trees and all their one-edge closures (Lean 4 formalization)"
+authors:
+  - family-names: "Benito-Toresano"
+    given-names: "David"
+    affiliation: "Universidad de Valladolid"
+    orcid: "https://orcid.org/0009-0000-6341-4268"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/banaitor/galvin-tree-log-concavity"
+abstract: >-
+  Lean 4 proof that a Galvin tree and all its one-edge closures can share
+  an arbitrarily long interval of strict log-concavity failures in their
+  independence polynomials. Includes Python certificates for intervals of
+  lengths 11 and 44 and a check of the axioms of the main theorems.
+keywords:
+  - "Lean 4"
+  - "graph theory"
+  - "independence polynomials"
+  - "log-concavity"
+  - "formal verification"

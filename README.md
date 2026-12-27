@@ -29,3 +29,8 @@ Lean 4.24.0 is selected by lean-toolchain. The Mathlib revision is pinned in lak
 To generate and check a single combined file after installing dependencies, run `python3 bundle.py` and `lake env lean standalone/GalvinAudited.lean`.
 
 GitHub Actions runs the build, axiom checks and finite examples on pushes, pull requests and manual dispatches. Generative AI assisted with the mathematical development, writing, programming and formalization.
+
+## License and citation
+
+The original code and documentation in this repository are available under the [MIT License](LICENSE).
+See [CITATION.cff](CITATION.cff) for the software citation.
