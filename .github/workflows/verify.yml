@@ -27,7 +27,6 @@ jobs:
           use-github-cache: "false"
       - name: Fetch dependencies and required Mathlib modules
         run: |
-          lake update
           lake exe cache get $(awk '/^import Mathlib[.]/ {print $2}' *.lean | sort -u)
       - name: Build all modules
         run: lake build

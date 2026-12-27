@@ -18,7 +18,6 @@ $a_k^2 < a_{k-1}a_{k+1}$, both in the tree and after adding any one missing edge
 Install [elan](https://github.com/leanprover/elan), Git and Python 3.11 or later. Run these commands from the repository root with network access for the initial dependency download.
 
 ```sh
-lake update
 lake exe cache get
 lake build
 python3 check_axioms.py
