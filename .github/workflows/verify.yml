@@ -1,0 +1,35 @@
+name: Verify Lean
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Check finite examples
+        run: python3 -B certificar_rachas.py
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
+        with:
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Fetch dependencies and required Mathlib modules
+        run: |
+          lake update
+          lake exe cache get $(awk '/^import Mathlib[.]/ {print $2}' *.lean | sort -u)
+      - name: Build all modules
+        run: lake build
+      - name: Check axioms of the two main results
+        run: python3 check_axioms.py

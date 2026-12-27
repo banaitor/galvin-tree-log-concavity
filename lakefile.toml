@@ -1,0 +1,12 @@
+name = "galvin_runs"
+version = "0.1.0"
+defaultTargets = ["GalvinRuns"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+
+[[lean_lib]]
+name = "GalvinRuns"
+roots = ["Runs", "Window", "Model", "Series", "Graph", "Binomial", "Size", "Core", "Parameters", "Tail", "Bridge", "Layers", "GalvinRuns", "Configurations", "Partition", "Orientations", "Rooted", "Closures", "CountReduction", "ExactCounts", "Pinned", "RootScale", "RootLoss", "RootEstimate", "RootFamily", "LayerUpper", "LayerScale", "FamilyTail", "TotalTail", "HeadWeight", "HeadFiber", "HeadNumeric", "HeadSum", "MainTheorem", "PaperAudit"]
